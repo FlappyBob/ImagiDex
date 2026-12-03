@@ -1,0 +1,22 @@
+# Data, models and outputs live outside git: see scripts/download_data.py and scripts/fetch_assets.sh.
+/data/
+/assets/
+/checkpoints/
+/logs/
+/runs/
+/outputs/
+*.pt
+*.npz
+*.mp4
+*.tfevents.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+MUJOCO_LOG.TXT

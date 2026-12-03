@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, data or checkpoints, please cite it as below."
+title: "ImagiDex: dexterous hand-object tracking with imagined BPTT through a learned world model"
+type: software
+authors:
+  - name: "ImagiDex authors"
+version: 0.1.0
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/FlappyBob/ImagiDex"
+keywords:
+  - dexterous manipulation
+  - world model
+  - model-based reinforcement learning
+  - motion tracking
+  - MuJoCo Warp

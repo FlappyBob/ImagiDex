@@ -1,0 +1,87 @@
+[project]
+name = "imagidex"
+version = "0.1.0"
+description = "One dexterous-hand tracking policy for a whole library of hand-object references, trained by backpropagating through a learned world model (imagined BPTT) on mjlab / MuJoCo Warp, with a matched PPO baseline and a strict per-frame benchmark."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSES/*"]
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "ImagiDex authors" }]
+keywords = ["dexterous manipulation", "world model", "model-based reinforcement learning", "motion tracking", "mujoco", "robot learning"]
+classifiers = [
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Versions of the environment every reported number was produced with.
+dependencies = [
+  "mjlab",
+  "mujoco==3.16.0",
+  "mujoco-warp==3.16.0",
+  "warp-lang==1.18.0",
+  "torch==2.14.1",
+  "rsl-rl-lib==5.5.1",
+  "tensordict==0.15.2",
+  "numpy>=2.2",
+  "scipy>=1.15",
+  "pandas>=2.2",
+  "tensorboard>=2.20",
+  "trimesh>=4.0",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.9"]
+
+[project.urls]
+Homepage = "https://github.com/FlappyBob/ImagiDex"
+Issues = "https://github.com/FlappyBob/ImagiDex/issues"
+
+[project.scripts]
+imagidex-train = "imagidex.cli.train:main"
+imagidex-train-ppo = "imagidex.ppo:main"
+imagidex-eval = "imagidex.eval.rollouts:main"
+imagidex-eval-policy = "imagidex.eval.policy_eval:main"
+imagidex-paper-metrics = "imagidex.eval.paper_metrics:main"
+imagidex-bench = "imagidex.bench.libs:main"
+imagidex-bench-curve = "imagidex.bench.curve_eval:main"
+imagidex-qc = "imagidex.bench.qc:main"
+imagidex-plot = "imagidex.bench.plot:main"
+imagidex-render = "imagidex.cli.render_rollouts:main"
+imagidex-check-parity = "imagidex.cli.check_parity:main"
+imagidex-model-optimism = "imagidex.cli.model_optimism:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.8", "matplotlib>=3.9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/imagidex"]
+
+[tool.uv]
+# mjviser >= 0.0.15 (an mjlab dependency) pulls in mujoco-core 4.x, whose libmujoco conflicts with mujoco 3.16.
+constraint-dependencies = ["mjviser==0.0.14"]
+
+[tool.uv.sources]
+mjlab = { git = "https://github.com/mujocolab/mjlab", rev = "8bb2bc9e187797689ec82c78c35019afd2fd0376" }
+torch = { index = "pytorch-cu130", marker = "sys_platform == 'linux'" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "E731", "E741", "B007", "B905", "UP031"]
